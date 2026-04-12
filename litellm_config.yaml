@@ -1,0 +1,99 @@
+model_list:
+- model_name: gemini-2.0-flash
+  litellm_params:
+    model: gemini/gemini-2.0-flash
+    api_key: os.environ/GEMINI_API_KEY  # pragma: allowlist secret
+- model_name: gemini-2.0-flash-lite-001
+  litellm_params:
+    model: gemini/gemini-2.0-flash-lite-001
+    api_key: os.environ/GEMINI_API_KEY
+- model_name: gemini-2.0-flash-lite
+  litellm_params:
+    model: gemini/gemini-2.0-flash-lite
+    api_key: os.environ/GEMINI_API_KEY
+- model_name: gemma-4-26b-a4b-it
+  litellm_params:
+    model: gemini/gemma-4-26b-a4b-it
+    api_key: os.environ/GEMINI_API_KEY
+- model_name: gemini-flash-latest
+  litellm_params:
+    model: gemini/gemini-flash-latest
+    api_key: os.environ/GEMINI_API_KEY
+- model_name: gemini-flash-lite-latest
+  litellm_params:
+    model: gemini/gemini-flash-lite-latest
+    api_key: os.environ/GEMINI_API_KEY
+- model_name: gemini-2.5-flash-lite
+  litellm_params:
+    model: gemini/gemini-2.5-flash-lite
+    api_key: os.environ/GEMINI_API_KEY
+- model_name: gemini-2.5-flash-image
+  litellm_params:
+    model: gemini/gemini-2.5-flash-image
+    api_key: os.environ/GEMINI_API_KEY
+- model_name: gemini-2.5-computer-use-preview-10-2025
+  litellm_params:
+    model: gemini/gemini-2.5-computer-use-preview-10-2025
+    api_key: os.environ/GEMINI_API_KEY
+- model_name: gemini-2.5-flash
+  litellm_params:
+    model: gemini/gemini-2.5-flash
+    api_key: os.environ/GEMINI_API_KEY
+- model_name: gemini-2.0-flash-001
+  litellm_params:
+    model: gemini/gemini-2.0-flash-001
+    api_key: os.environ/GEMINI_API_KEY
+- model_name: gemma-3-1b-it
+  litellm_params:
+    model: gemini/gemma-3-1b-it
+    api_key: os.environ/GEMINI_API_KEY
+- model_name: gemma-3-4b-it
+  litellm_params:
+    model: gemini/gemma-3-4b-it
+    api_key: os.environ/GEMINI_API_KEY
+- model_name: gemma-3-12b-it
+  litellm_params:
+    model: gemini/gemma-3-12b-it
+    api_key: os.environ/GEMINI_API_KEY
+- model_name: gemma-3-27b-it
+  litellm_params:
+    model: gemini/gemma-3-27b-it
+    api_key: os.environ/GEMINI_API_KEY
+- model_name: gemma-3n-e4b-it
+  litellm_params:
+    model: gemini/gemma-3n-e4b-it
+    api_key: os.environ/GEMINI_API_KEY
+- model_name: gemma-3n-e2b-it
+  litellm_params:
+    model: gemini/gemma-3n-e2b-it
+    api_key: os.environ/GEMINI_API_KEY
+- model_name: gemma-4-31b-it
+  litellm_params:
+    model: gemini/gemma-4-31b-it
+    api_key: os.environ/GEMINI_API_KEY
+- model_name: gemini-3-flash-preview
+  litellm_params:
+    model: gemini/gemini-3-flash-preview
+    api_key: os.environ/GEMINI_API_KEY
+- model_name: gemini-3.1-flash-lite-preview
+  litellm_params:
+    model: gemini/gemini-3.1-flash-lite-preview
+    api_key: os.environ/GEMINI_API_KEY
+- model_name: gemini-3.1-flash-image-preview
+  litellm_params:
+    model: gemini/gemini-3.1-flash-image-preview
+    api_key: os.environ/GEMINI_API_KEY
+- model_name: lyria-3-clip-preview
+  litellm_params:
+    model: gemini/lyria-3-clip-preview
+    api_key: os.environ/GEMINI_API_KEY
+- model_name: gemini-robotics-er-1.5-preview
+  litellm_params:
+    model: gemini/gemini-robotics-er-1.5-preview
+    api_key: os.environ/GEMINI_API_KEY
+- model_name: gemini-3.1-flash-live-preview
+  litellm_params:
+    model: gemini/gemini-3.1-flash-live-preview
+    api_key: os.environ/GEMINI_API_KEY
+litellm_settings:
+  drop_params: true

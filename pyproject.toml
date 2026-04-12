@@ -1,0 +1,46 @@
+[project]
+name = "calude-gemini-proxy"
+version = "0.1.0"
+description = "claude-gemini-proxy"
+authors = [
+    { name = "ylnhari", email = "ylnharimailme@gmail.com" }
+]
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "litellm[proxy]",
+    "google-genai",
+    "python-dotenv",
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pre-commit",
+    "ruff",
+    "detect-secrets",
+]
+
+[dependency-groups]
+dev = [
+    "pre-commit",
+    "ruff",
+    "detect-secrets",
+]
+
+[tool.ruff]
+exclude = [
+    ".venv",
+    "__pycache__",
+    ".git",
+    ".pytest_cache",
+    "*.egg-info",
+    "all_models.json",
+    "model_checker_results.json",
+    "litellm_models_info.json",
+]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]  # Pycodestyle errors, Pyflakes, Warnings
