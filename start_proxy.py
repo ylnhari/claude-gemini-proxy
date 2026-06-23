@@ -1,4 +1,7 @@
+import argparse
+import json
 import os
+from pathlib import Path
 import shutil
 import socket
 import subprocess
@@ -9,9 +12,28 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # Default values
-DEFAULT_PORT = "4000"
+DEFAULT_PORT = 4000
 DEFAULT_CONFIG = "litellm_config.yaml"
 DEFAULT_HOST = "localhost"
+
+SCRIPT_DIR = Path(__file__).parent
+
+
+def _find_ports_file() -> dict | None:
+    for parent in [SCRIPT_DIR] + list(SCRIPT_DIR.parents):
+        pf = parent / "ports.json"
+        if pf.is_file():
+            return json.loads(pf.read_text(encoding="utf-8"))
+    return None
+
+
+def get_registered_port() -> int:
+    registry = _find_ports_file()
+    if registry is not None:
+        entry = registry.get("registry", {}).get("claude-gemini-proxy")
+        if entry is not None:
+            return int(entry["port"])
+    return DEFAULT_PORT
 
 
 def is_port_in_use(port: int, host: str = "localhost") -> bool:
@@ -20,7 +42,18 @@ def is_port_in_use(port: int, host: str = "localhost") -> bool:
 
 
 def start_proxy():
-    port = int(os.getenv("PROXY_PORT", DEFAULT_PORT))
+    ap = argparse.ArgumentParser(description="LiteLLM proxy launcher")
+    ap.add_argument(
+        "--port",
+        type=int,
+        default=None,
+        help="Port to bind (overrides PROXY_PORT / ports.json registry)",
+    )
+    args, _ = ap.parse_known_args()
+    if args.port is not None:
+        port = args.port
+    else:
+        port = int(os.getenv("PROXY_PORT", get_registered_port()))
     config_file = os.getenv("PROXY_CONFIG", DEFAULT_CONFIG)
     host = os.getenv("PROXY_HOST", DEFAULT_HOST)
 
