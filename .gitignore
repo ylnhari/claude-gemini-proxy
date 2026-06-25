@@ -1,5 +1,6 @@
 *.json
 *.txt
+CLAUDE.local.md
 *.pyc
 .env
 activate.ps1

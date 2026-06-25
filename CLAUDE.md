@@ -1,10 +1,12 @@
 # Claude Instructions — claude-gemini-proxy
 
+> **Setup:** copy `CLAUDE.local.md.example` → `CLAUDE.local.md` (gitignored, auto-loaded) and fill in your machine-local values. Personal/global preferences live in your user-level `~/.claude/CLAUDE.md`.
+
 ## Role
 Maintain a LiteLLM proxy that bridges Claude Code (Anthropic API format) ↔ Google Gemini API. Keep it working, minimal, and free-tier safe.
 
 ## Context
-Hari uses this to run Gemini models inside Claude Code. The proxy translates Anthropic-format requests to Gemini and back.
+Used to run Gemini models inside Claude Code. The proxy translates Anthropic-format requests to Gemini and back.
 
 **Key insight:** This project exists purely as infrastructure — it has no business logic. Changes should be minimal and targeted.
 
@@ -20,7 +22,7 @@ model_checker_results.json
 ```
 
 ## Credentials
-- `GEMINI_API_KEY` — same key used across all of Hari's projects. Set in environment or `.env`.
+- `GEMINI_API_KEY` — the same key you use for your other Gemini projects. Set in environment or `.env`.
 - Never commit API keys. Check `.gitignore` before adding files.
 
 ## Rules
