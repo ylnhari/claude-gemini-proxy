@@ -39,7 +39,14 @@ exclude = [
     "all_models.json",
     "model_checker_results.json",
     "litellm_models_info.json",
+    # Vendored verbatim, and must stay byte-identical to the copy every other
+    # project carries — reformatting it here would fork it silently.
+    "portlib.py",
+    "tests/test_portlib.py",
 ]
+# pre-commit passes filenames explicitly, and ruff honours `exclude` for
+# explicitly-passed paths only when this is set.
+force-exclude = true
 line-length = 100
 
 [tool.ruff.lint]

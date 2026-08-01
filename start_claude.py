@@ -2,9 +2,13 @@ import subprocess
 import sys
 import os
 import shutil
+from pathlib import Path
+
+import portlib
 
 # Default values
 DEFAULT_PROXY_PORT = 4000
+PROJECT_KEY = "claude-gemini-proxy"
 DEFAULT_MODEL = "gemini-3.1-flash-lite-preview"
 DEFAULT_API_KEY = "sk-dummy"  # pragma: allowlist secret
 DEFAULT_AUTH_TOKEN = "sk-dummy"  # pragma: allowlist secret
@@ -12,8 +16,15 @@ DEFAULT_DISABLE_BETAS = "1"
 
 
 def start_claude():
-    # Fetch configuration from environment variables or use defaults
-    proxy_port = os.getenv("PROXY_PORT", DEFAULT_PROXY_PORT)
+    # Resolve exactly the way start_proxy.py does, or the two halves disagree:
+    # this used to hardcode 4000, so pointing the proxy anywhere else silently
+    # left Claude Code talking to nothing.
+    proxy_port = portlib.resolve_port(
+        PROJECT_KEY,
+        env_var="PROXY_PORT",
+        default=DEFAULT_PROXY_PORT,
+        start=Path(__file__).resolve().parent,
+    )
     model = os.getenv("ANTHROPIC_MODEL", DEFAULT_MODEL)
     api_key = os.getenv("ANTHROPIC_API_KEY", DEFAULT_API_KEY)
     auth_token = os.getenv("ANTHROPIC_AUTH_TOKEN", DEFAULT_AUTH_TOKEN)
@@ -21,7 +32,7 @@ def start_claude():
 
     env = os.environ.copy()
 
-    env["ANTHROPIC_BASE_URL"] = f"http://localhost:{proxy_port}"
+    env["ANTHROPIC_BASE_URL"] = f"http://127.0.0.1:{proxy_port}"
     env["ANTHROPIC_API_KEY"] = api_key
     env["ANTHROPIC_AUTH_TOKEN"] = auth_token
     env["ANTHROPIC_MODEL"] = model

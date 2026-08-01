@@ -1,9 +1,10 @@
 import argparse
-import json
 import os
 from pathlib import Path
 import shutil
 import socket
+
+import portlib
 import subprocess
 import sys
 
@@ -14,26 +15,19 @@ load_dotenv()
 # Default values
 DEFAULT_PORT = 4000
 DEFAULT_CONFIG = "litellm_config.yaml"
-DEFAULT_HOST = "localhost"
+DEFAULT_HOST = "127.0.0.1"  # never 0.0.0.0: this gateway is unauthenticated
+# and forwards a real API key
 
 SCRIPT_DIR = Path(__file__).parent
-
-
-def _find_ports_file() -> dict | None:
-    for parent in [SCRIPT_DIR] + list(SCRIPT_DIR.parents):
-        pf = parent / "ports.json"
-        if pf.is_file():
-            return json.loads(pf.read_text(encoding="utf-8"))
-    return None
+PROJECT_KEY = "claude-gemini-proxy"
 
 
 def get_registered_port() -> int:
-    registry = _find_ports_file()
-    if registry is not None:
-        entry = registry.get("registry", {}).get("claude-gemini-proxy")
-        if entry is not None:
-            return int(entry["port"])
-    return DEFAULT_PORT
+    """Shared resolver. 4000 stays the documented open-source default;
+    a ports.json entry wins on a machine that has one."""
+    return portlib.resolve_port(
+        PROJECT_KEY, env_var="PROXY_PORT", default=DEFAULT_PORT, start=SCRIPT_DIR
+    )
 
 
 def is_port_in_use(port: int, host: str = "localhost") -> bool:
@@ -53,7 +47,7 @@ def start_proxy():
     if args.port is not None:
         port = args.port
     else:
-        port = int(os.getenv("PROXY_PORT", get_registered_port()))
+        port = get_registered_port()
     config_file = os.getenv("PROXY_CONFIG", DEFAULT_CONFIG)
     host = os.getenv("PROXY_HOST", DEFAULT_HOST)
 
@@ -68,8 +62,13 @@ def start_proxy():
         print("Error: 'litellm' not found in PATH.")
         sys.exit(1)
 
+    # --host MUST be passed. litellm's own default is 0.0.0.0 and it reads the
+    # HOST env var, not PROXY_HOST — so omitting this silently published an
+    # unauthenticated gateway that injects GEMINI_API_KEY into every request.
     print(f"Starting LiteLLM proxy on {host}:{port} using config {config_file}...")
-    return subprocess.Popen([litellm_cmd, "--config", config_file, "--port", str(port)], env=env)
+    return subprocess.Popen(
+        [litellm_cmd, "--config", config_file, "--host", host, "--port", str(port)], env=env
+    )
 
 
 if __name__ == "__main__":
