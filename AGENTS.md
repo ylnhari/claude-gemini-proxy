@@ -1,12 +1,12 @@
 # Agent Instructions — claude-gemini-proxy
 
-> **Setup:** copy `AGENTIC.local.md.example` → `AGENTIC.local.md` (gitignored, auto-loaded if present) and fill in your machine-local values. Personal/global preferences live in your own agent's global instructions file.
+> **Setup:** copy `AGENTIC.local.md.example` → `AGENTIC.local.md` (gitignored) for machine-local notes. It is read only when the active host has a verified adapter that explicitly loads it. Personal/global preferences live in your own agent's global instructions file.
 
 ## Role
-Maintain a LiteLLM proxy that bridges Claude Code (Anthropic API format) ↔ Google Gemini API. Keep it working, minimal, and free-tier safe.
+Maintain a LiteLLM gateway that routes supported client requests to the Google Gemini API. Keep it working, minimal, and explicit about current provider availability and billing.
 
 ## Context
-Used to run Gemini models inside Claude Code. The proxy translates Anthropic-format requests to Gemini and back.
+Used to route compatible client requests to Gemini through a local gateway. Client-specific launch helpers are optional adapters, not the gateway's core contract.
 
 **Key insight:** This project exists purely as infrastructure — it has no business logic. Changes should be minimal and targeted.
 
@@ -26,7 +26,7 @@ model_checker_results.json
 - Never commit API keys. Check `.gitignore` before adding files.
 
 ## Rules
-1. **Free tier only.** Only route to Gemini free-tier models. No paid model endpoints.
+1. **Verify availability and billing at use time.** Model access, quotas, and pricing are provider/account-specific; do not promise free-tier eligibility from static configuration.
 2. **Minimal changes.** This is glue code — don't refactor it unless something is broken.
 3. **Model list can go stale.** Run `scripts/` checker to refresh `all_models.json` periodically.
 4. When `litellm_config.yaml` is updated, restart the proxy for changes to take effect.

@@ -1,19 +1,19 @@
 # Claude Gemini Proxy
 
-A proxy server that bridges Google Gemini API with Claude Code, allowing you to use Google's Gemini models (and other compatible models) within Anthropic's Claude Code environment.
+A local LiteLLM gateway that routes supported client requests to the Google Gemini API. `start_claude.py` is an optional Claude Code adapter; the gateway itself is client-neutral.
 
 ## Overview
 
-This project sets up a LiteLLM proxy that:
-- Accepts requests from Claude Code (which expects Anthropic API format)
+This project sets up a LiteLLM gateway that:
+- Accepts requests from configured compatible clients
 - Converts them to Google Gemini API calls
-- Returns responses in Claude Code format
+- Returns responses in the configured compatible format
 - Supports multiple LLM models including Gemini, Gemma, and more
 
 ## Features
 
 - 🚀 LiteLLM proxy for model routing
-- 🔄 Seamless integration with Claude Code
+- 🔄 Optional client adapters, including Claude Code
 - 📊 Multi-model support (Gemini, Gemma, and more)
 - 🛠️ Easy configuration management
 - 📝 Model availability checker
@@ -23,7 +23,7 @@ This project sets up a LiteLLM proxy that:
 
 - **Python 3.11+** (download from [python.org](https://www.python.org/downloads/))
 - **Google Gemini API key** (get from [ai.google.dev](https://ai.google.dev))
-- **Claude Code** installed (for start_claude.py)
+- An optional supported client adapter (Claude Code is needed only for `start_claude.py`)
 
 ## Setup Instructions
 
@@ -205,13 +205,13 @@ You should see:
 Starting LiteLLM proxy on 127.0.0.1:4000 using config litellm_config.yaml...
 ```
 
-### Terminal 2: Start Claude Code with Gemini
+### Optional: start the Claude Code adapter
 
 ```bash
 python start_claude.py
 ```
 
-This will launch Claude Code configured to use your local Gemini proxy.
+This launches Claude Code configured to use the local gateway. Other clients should be configured with their own documented settings and the resolved local gateway endpoint.
 
 ## Usage
 
