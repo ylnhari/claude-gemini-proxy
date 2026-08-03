@@ -1,6 +1,7 @@
 *.json
 *.txt
 CLAUDE.local.md
+AGENTIC.local.md
 *.pyc
 .env
 activate.ps1

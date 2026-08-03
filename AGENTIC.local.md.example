@@ -1,0 +1,7 @@
+# Personal / machine-local — claude-gemini-proxy
+# Copy this file to AGENTIC.local.md (gitignored) and fill in your values.
+# Auto-loaded alongside AGENTS.md, if present, by any agent that supports it.
+
+- Repo path: <absolute path to this repo on your machine>
+- GEMINI_API_KEY: in .env / environment — never commit.
+- (optional) Personal notes for this project.
