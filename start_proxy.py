@@ -22,6 +22,17 @@ SCRIPT_DIR = Path(__file__).parent
 PROJECT_KEY = "claude-gemini-proxy"
 
 
+def valid_port(value: int | str) -> int:
+    """Parse a TCP port and reject values the proxy cannot bind."""
+    try:
+        port = int(value)
+    except (TypeError, ValueError):
+        raise argparse.ArgumentTypeError("port must be an integer from 1 to 65535") from None
+    if not 1 <= port <= 65535:
+        raise argparse.ArgumentTypeError("port must be between 1 and 65535")
+    return port
+
+
 def get_registered_port() -> int:
     """Shared resolver. 4000 stays the documented open-source default;
     a ports.json entry wins on a machine that has one."""
@@ -39,15 +50,15 @@ def start_proxy():
     ap = argparse.ArgumentParser(description="LiteLLM proxy launcher")
     ap.add_argument(
         "--port",
-        type=int,
+        type=valid_port,
         default=None,
         help="Port to bind (overrides PROXY_PORT / ports.json registry)",
     )
     args, _ = ap.parse_known_args()
-    if args.port is not None:
-        port = args.port
-    else:
-        port = get_registered_port()
+    try:
+        port = args.port if args.port is not None else valid_port(get_registered_port())
+    except (argparse.ArgumentTypeError, portlib.PortError) as e:
+        ap.error(str(e))
     config_file = os.getenv("PROXY_CONFIG", DEFAULT_CONFIG)
     host = os.getenv("PROXY_HOST", DEFAULT_HOST)
 
