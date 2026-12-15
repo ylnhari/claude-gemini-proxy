@@ -1,6 +1,6 @@
 # Agent Instructions — claude-gemini-proxy
 
-**Agent work split:** Antigravity first, then Codex; spend Claude tokens only when both are exhausted. Antigravity and Codex build; Claude orchestrates and reviews. Any Claude session starts on Sonnet and moves to Opus only when the task needs it.
+**Agent work split:** Antigravity first, then Codex; spend Claude tokens only when both are exhausted. When Antigravity runs out on one subscribed Google account, switch Antigravity to the next subscribed account before moving to Codex. Antigravity and Codex build; Claude orchestrates and reviews. Any Claude session starts on Sonnet and moves to Opus only when the task needs it.
 
 > **Setup:** copy `AGENTIC.local.md.example` → `AGENTIC.local.md` (gitignored) for machine-local notes. It is read only when the active host has a verified adapter that explicitly loads it. Personal/global preferences live in your own agent's global instructions file.
 
